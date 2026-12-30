@@ -1,12 +1,12 @@
 Summary: Kyoto Cabinet is a library of routines for managing a database
 Name: libkyotocabinet
-Version: 1.2.77
+Version: 1.2.80
 Release: 1%{?dist}
-License: LGPL and BSD 2-clause license
+License: GPL-3.0-or-later with Kyoto Cabinet exceptions
 Group: Development/Libraries
-URL: http://fallabs.com/kyotocabinet
+URL: https://dbmx.net/kyotocabinet/
 
-Source: http://fallabs.com/kyotocabinet/pkg/kyotocabinet-%{version}.tar.gz
+Source: https://dbmx.net/kyotocabinet/pkg/kyotocabinet-%{version}.tar.gz
 Patch0:     rm_native_optimization.patch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 
@@ -80,9 +80,9 @@ CXXFLAGS="$CXXFLAGS -fPIC"
 %postun -n libkyotocabinet -p /sbin/ldconfig
 
 %files
-%files
 %defattr(-, root, root, 0755)
-%{_libdir}/libkyotocabinet.so.16.13.0
+%license COPYING FOSSEXCEPTION LINKEXCEPTION
+%{_libdir}/libkyotocabinet.so.16.14.0
 %{_libdir}/libkyotocabinet.so.16
 %{_libdir}/libkyotocabinet.so
 
